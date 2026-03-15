@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CreatorFlow AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>CreatorFlow AI</h1>
+    <nav>
+      <a href="#plans">Plans</a>
+      <a href="#features">Features</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Automate Your Creative Flow</h1>
+        <p>AI-powered workflows that transform ideas into production. Build, launch, and scale without the technical hassle.</p>
+        <div class="hero-buttons">
+          <button class="cta-primary" onclick="ctaClick()">Start Free Trial</button>
+          <button class="cta-secondary">Watch Demo</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-shapes">
+          <div class="shape shape-1"></div>
+          <div class="shape shape-2"></div>
+          <div class="shape shape-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <h2 style="text-align: center;">Choose Your Flow</h2>
+      <div class="pricing-container">
+        <div class="price-card">
+          <h4>Free</h4>
+          <div class="price">$0</div>
+          <p>Basic AI tools for hobbyists.</p>
+          <button>Get Started</button>
+        </div>
+        <div class="price-card featured">
+          <h4>Pro</h4>
+          <div class="price">$29<span>/mo</span></div>
+          <p>Unlimited automation & priority support.</p>
+          <button>Go Pro</button>
+        </div>
+        <div class="price-card">
+          <h4>Enterprise</h4>
+          <div class="price">Custom</div>
+          <p>Custom AI models for large teams.</p>
+          <button>Contact Sales</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h3 style="text-align: center; margin-bottom: 2rem;">Why CreatorFlow?</h3>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+            </svg>
+          </div>
+          <h4>AI Automation</h4>
+          <p>Intelligent workflows that handle the heavy lifting while you focus on creating.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h4>Fast & Light</h4>
+          <p>Optimized for lightning-fast delivery across all devices and connections.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <h4>Mobile Ready</h4>
+          <p>Designed to provide a seamless experience on smartphones and tablets.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h3 style="text-align:center; margin: 3rem 0 1rem;">Contact Us</h3>
+      <div id="contact-form">
+        <form>
+          <input type="text" placeholder="Your name" />
+          <input type="email" placeholder="Your email" />
+          <textarea rows="4" placeholder="Your message"></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 CreatorFlow AI</p>
+    <div class="social">
+      <a href="#" onclick="openModal('terms')">Terms</a> |
+      <a href="#" onclick="openModal('privacy')">Privacy</a>
+    </div>
+  </footer>
+
+  <div id="legalModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle">Legal Information</h2>
+      <div id="modalBody" class="modal-scroll-area"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
