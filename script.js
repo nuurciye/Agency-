@@ -5,6 +5,22 @@ function ctaClick() {
 
 // Contact Form Logic
 document.addEventListener('DOMContentLoaded', () => {
+  // Watch Demo Button
+  const watchDemoBtn = document.querySelector('.cta-secondary');
+  if (watchDemoBtn) {
+    watchDemoBtn.addEventListener('click', () => {
+      alert('The demo video is coming soon!');
+    });
+  }
+
+  // Pricing Buttons
+  const pricingButtons = document.querySelectorAll('.price-card button');
+  pricingButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      alert('Great choice! Redirecting to checkout...');
+    });
+  });
+
   const contactForm = document.querySelector('#contact-form form');
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
