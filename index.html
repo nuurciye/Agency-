@@ -96,9 +96,12 @@
       <h3 style="text-align:center; margin: 3rem 0 1rem;">Contact Us</h3>
       <div id="contact-form">
         <form>
-          <input type="text" placeholder="Your name" />
-          <input type="email" placeholder="Your email" />
-          <textarea rows="4" placeholder="Your message"></textarea>
+          <label for="contact-name" class="sr-only">Your Name</label>
+          <input id="contact-name" type="text" placeholder="Your name" required />
+          <label for="contact-email" class="sr-only">Your Email</label>
+          <input id="contact-email" type="email" placeholder="Your email" required />
+          <label for="contact-message" class="sr-only">Your Message</label>
+          <textarea id="contact-message" rows="4" placeholder="Your message" required></textarea>
           <button type="submit">Send Message</button>
         </form>
       </div>
