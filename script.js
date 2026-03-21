@@ -9,9 +9,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      const name = this.querySelector('input[type="text"]').value.trim();
-      const email = this.querySelector('input[type="email"]').value.trim();
-      const message = this.querySelector('textarea').value.trim();
+      const name = this.querySelector('#contact-name').value.trim();
+      const email = this.querySelector('#contact-email').value.trim();
+      const message = this.querySelector('#contact-message').value.trim();
 
       if (!name || !email || !message) {
         alert('Please fill out all fields before sending.');
