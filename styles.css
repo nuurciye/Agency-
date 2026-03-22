@@ -12,6 +12,34 @@
   box-sizing: border-box;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--accent-primary);
+  color: white;
+  padding: 8px;
+  z-index: 200;
+  transition: top 0.3s;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
 body {
   font-family: 'Inter', 'Roboto', sans-serif;
   background-color: var(--bg-dark);
@@ -193,6 +221,14 @@ button {
 
 button:hover { opacity: 0.9; }
 
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
 input, textarea {
   width: 100%;
   padding: 12px;
@@ -298,6 +334,10 @@ footer .social a:hover {
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  width: auto;
 }
 
 .close:hover { color: var(--accent-secondary); }
@@ -310,5 +350,8 @@ footer .social a:hover {
   }
   .hero-buttons {
     justify-content: center;
+  }
+  .hero-visual {
+    display: none;
   }
 }
