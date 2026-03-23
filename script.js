@@ -69,3 +69,9 @@ window.onclick = function (event) {
     closeModal();
   }
 };
+// Handle Escape key to close modal
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeModal();
+  }
+});
