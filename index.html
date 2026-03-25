@@ -59,7 +59,7 @@
     </section>
 
     <section id="features">
-      <h3 style="text-align: center; margin-bottom: 2rem;">Why CreatorFlow?</h3>
+      <h2 style="text-align: center; margin-bottom: 2rem;">Why CreatorFlow?</h2>
       <div class="features-grid">
         <div class="feature-card">
           <div class="icon-box">
@@ -93,7 +93,7 @@
     </section>
 
     <section id="contact">
-      <h3 style="text-align:center; margin: 3rem 0 1rem;">Contact Us</h3>
+      <h2 style="text-align:center; margin: 3rem 0 1rem;">Contact Us</h2>
       <div id="contact-form">
         <form>
           <input type="text" placeholder="Your name" />
@@ -113,9 +113,9 @@
     </div>
   </footer>
 
-  <div id="legalModal" class="modal">
+  <div id="legalModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-content">
-      <span class="close" onclick="closeModal()">&times;</span>
+      <button class="close" onclick="closeModal()" aria-label="Close modal">&times;</button>
       <h2 id="modalTitle">Legal Information</h2>
       <div id="modalBody" class="modal-scroll-area"></div>
     </div>
