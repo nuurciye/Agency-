@@ -63,6 +63,13 @@ function closeModal() {
   document.getElementById('legalModal').style.display = 'none';
 }
 
+// Close modal with Escape key
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeModal();
+  }
+});
+
 window.onclick = function (event) {
   const modal = document.getElementById('legalModal');
   if (event.target === modal) {
