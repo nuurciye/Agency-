@@ -298,6 +298,10 @@ footer .social a:hover {
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 1;
 }
 
 .close:hover { color: var(--accent-secondary); }
@@ -310,5 +314,8 @@ footer .social a:hover {
   }
   .hero-buttons {
     justify-content: center;
+  }
+  .hero-visual {
+    display: none;
   }
 }
