@@ -1,0 +1,3 @@
+## 2026-10-27 - [Modal Accessibility and Semantic Buttons]
+**Learning:** Replacing non-semantic close icons (like `<span>`) with `<button>` elements is essential for accessibility but requires explicit CSS resets (background: none, border: none, padding: 0) to avoid inheriting global button styles. Proper modal focus management—storing the last active element, focusing the close button on open, and restoring focus on close—significantly improves the keyboard user experience.
+**Action:** Always use `<button>` for interactive icons with an `aria-label`, and implement focus trapping or management for any modal-like UI components.
