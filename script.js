@@ -1,3 +1,5 @@
+let lastFocusedElement;
+
 // CTA Function
 function ctaClick() {
   alert('Welcome to CreatorFlow AI! Redirecting to setup...');
@@ -53,14 +55,19 @@ const legalContent = {
 };
 
 function openModal(type) {
+  lastFocusedElement = document.activeElement;
   const modal = document.getElementById('legalModal');
   document.getElementById('modalTitle').innerText = legalContent[type].title;
   document.getElementById('modalBody').innerText = legalContent[type].body;
   modal.style.display = 'block';
+  modal.querySelector('.close').focus();
 }
 
 function closeModal() {
   document.getElementById('legalModal').style.display = 'none';
+  if (lastFocusedElement) {
+    lastFocusedElement.focus();
+  }
 }
 
 window.onclick = function (event) {
@@ -69,3 +76,10 @@ window.onclick = function (event) {
     closeModal();
   }
 };
+
+window.addEventListener('keydown', function (e) {
+  const modal = document.getElementById('legalModal');
+  if (e.key === 'Escape' && modal.style.display === 'block') {
+    closeModal();
+  }
+});
