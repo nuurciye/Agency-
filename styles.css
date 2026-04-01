@@ -193,10 +193,22 @@ button {
 
 button:hover { opacity: 0.9; }
 
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
 input, textarea {
   width: 100%;
   padding: 12px;
-  margin-bottom: 15px;
   background: #0f172a;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
@@ -252,14 +264,23 @@ footer {
   color: var(--text-muted);
 }
 
-footer .social a {
+footer .social .footer-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  width: auto;
   color: var(--text-muted);
   text-decoration: none;
   margin: 0 0.25rem;
+  font-size: 0.9rem;
+  font-weight: normal;
+  cursor: pointer;
+  display: inline;
 }
 
-footer .social a:hover {
+footer .social .footer-btn:hover {
   color: var(--accent-primary);
+  opacity: 1;
 }
 
 .modal {
@@ -298,9 +319,17 @@ footer .social a:hover {
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  width: auto;
+  line-height: 1;
 }
 
-.close:hover { color: var(--accent-secondary); }
+.close:hover {
+  color: var(--accent-secondary);
+  opacity: 1;
+}
 
 @media (max-width: 768px) {
   .hero {
