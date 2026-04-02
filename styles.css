@@ -262,6 +262,23 @@ footer .social a:hover {
   color: var(--accent-primary);
 }
 
+.footer-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: inherit;
+  font-family: inherit;
+  width: auto;
+  padding: 0;
+  margin: 0 0.25rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.footer-btn:hover {
+  color: var(--accent-primary);
+}
+
 .modal {
   display: none; 
   position: fixed; 
@@ -298,6 +315,11 @@ footer .social a:hover {
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  background: none;
+  border: none;
+  width: auto;
+  padding: 0;
+  line-height: 1;
 }
 
 .close:hover { color: var(--accent-secondary); }
