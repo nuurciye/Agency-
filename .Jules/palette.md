@@ -1,0 +1,3 @@
+## 2025-05-15 - [Accessible Modals in Vanilla JS]
+**Learning:** In a vanilla HTML/JS environment, ensuring modal accessibility requires manual focus management (trapping focus or at least shifting it to the close button and restoring it to the trigger), semantic element choice (using `<button>` instead of `<a>` or `<span>`), and explicit ARIA roles (`role="dialog"`, `aria-modal="true"`). Additionally, global CSS resets for buttons are often necessary when a global `button` style (like `width: 100%`) conflicts with small, icon-based controls.
+**Action:** When implementing modals, always store `document.activeElement` before opening, and ensure the `Escape` key is handled to provide a consistent exit path for keyboard users.

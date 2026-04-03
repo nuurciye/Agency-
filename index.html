@@ -108,14 +108,14 @@
   <footer>
     <p>&copy; 2026 CreatorFlow AI</p>
     <div class="social">
-      <a href="#" onclick="openModal('terms')">Terms</a> |
-      <a href="#" onclick="openModal('privacy')">Privacy</a>
+      <button class="footer-btn" onclick="openModal('terms')">Terms</button> |
+      <button class="footer-btn" onclick="openModal('privacy')">Privacy</button>
     </div>
   </footer>
 
-  <div id="legalModal" class="modal">
+  <div id="legalModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-content">
-      <span class="close" onclick="closeModal()">&times;</span>
+      <button class="close" onclick="closeModal()" aria-label="Close modal">&times;</button>
       <h2 id="modalTitle">Legal Information</h2>
       <div id="modalBody" class="modal-scroll-area"></div>
     </div>
