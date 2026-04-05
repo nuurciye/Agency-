@@ -1,0 +1,3 @@
+## 2025-05-15 - Modal Accessibility Patterns
+**Learning:** Standard modal implementations often omit critical accessibility features like focus management (trapping focus on open/restore on close), ARIA roles, and Escape key listeners. For icon-only close buttons, a semantic `<button>` with `aria-label` is required for screen readers, and `:focus-visible` with `outline-offset` provides high-contrast feedback for keyboard users without affecting mouse-driven aesthetics.
+**Action:** Always implement the "active element store and restore" pattern when toggling modals and ensure close triggers are semantic buttons rather than spans.
