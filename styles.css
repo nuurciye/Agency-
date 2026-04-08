@@ -193,6 +193,14 @@ button {
 
 button:hover { opacity: 0.9; }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
 input, textarea {
   width: 100%;
   padding: 12px;
@@ -292,15 +300,20 @@ footer .social a:hover {
   font-size: 0.9rem;
 }
 
-.close {
+.close-btn {
   position: absolute;
   top: 15px; right: 20px;
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  width: auto;
+  line-height: 1;
 }
 
-.close:hover { color: var(--accent-secondary); }
+.close-btn:hover { color: var(--accent-secondary); }
 
 @media (max-width: 768px) {
   .hero {
