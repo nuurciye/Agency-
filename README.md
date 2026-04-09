@@ -7,6 +7,7 @@
 3. Done! Live in 60 seconds
 
 ## Features
+
 - Responsive design (mobile-first)
 - Hero section with animated elements
 - Interactive pricing cards
@@ -15,6 +16,7 @@
 - Sticky navigation
 
 ## Customization
+
 - Update legal content in `script.js`
 - Change colors in `:root` CSS variables
 - Replace hero copy in `index.html`
