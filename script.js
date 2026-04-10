@@ -1,10 +1,13 @@
-// CTA Function
-function ctaClick() {
-  alert('Welcome to CreatorFlow AI! Redirecting to setup...');
-}
-
-// Contact Form Logic
 document.addEventListener('DOMContentLoaded', () => {
+  // CTA Logic
+  const ctaButtons = document.querySelectorAll('.cta-primary');
+  ctaButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      alert('Welcome to CreatorFlow AI! Redirecting to setup...');
+    });
+  });
+
+  // Contact Form Logic
   const contactForm = document.querySelector('#contact-form form');
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
@@ -25,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const submitBtn = this.querySelector('button');
+      const originalText = submitBtn.innerText;
       submitBtn.innerText = 'Sending...';
       submitBtn.disabled = true;
 
@@ -38,34 +42,67 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 1500);
     });
   }
+
+  // Legal Modal Logic
+  const legalContent = {
+    terms: {
+      title: 'Terms & Conditions',
+      body: 'By using CreatorFlow AI, you agree to our automated workflow processing... [Insert your terms here]'
+    },
+    privacy: {
+      title: 'Privacy Policy',
+      body: 'Your data is encrypted and used only to optimize your creative flow... [Insert your policy here]'
+    }
+  };
+
+  let lastActiveElement;
+  const modal = document.getElementById('legalModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  const closeBtn = modal?.querySelector('.close');
+
+  const openModal = (type) => {
+    if (!modal || !legalContent[type]) return;
+    lastActiveElement = document.activeElement;
+    modalTitle.innerText = legalContent[type].title;
+    modalBody.innerText = legalContent[type].body;
+    modal.style.display = 'block';
+
+    if (closeBtn) closeBtn.focus();
+  };
+
+  const closeModal = () => {
+    if (!modal) return;
+    modal.style.display = 'none';
+    if (lastActiveElement) {
+      lastActiveElement.focus();
+    }
+  };
+
+  // Attach modal triggers
+  document.querySelectorAll('[data-modal]').forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(trigger.dataset.modal);
+    });
+  });
+
+  // Close button listener
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeModal);
+  }
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.style.display === 'block') {
+      closeModal();
+    }
+  });
+
+  // Close on outside click
+  window.addEventListener('click', (event) => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
 });
-
-// Legal Modal
-const legalContent = {
-  terms: {
-    title: 'Terms & Conditions',
-    body: 'By using CreatorFlow AI, you agree to our automated workflow processing... [Insert your terms here]'
-  },
-  privacy: {
-    title: 'Privacy Policy',
-    body: 'Your data is encrypted and used only to optimize your creative flow... [Insert your policy here]'
-  }
-};
-
-function openModal(type) {
-  const modal = document.getElementById('legalModal');
-  document.getElementById('modalTitle').innerText = legalContent[type].title;
-  document.getElementById('modalBody').innerText = legalContent[type].body;
-  modal.style.display = 'block';
-}
-
-function closeModal() {
-  document.getElementById('legalModal').style.display = 'none';
-}
-
-window.onclick = function (event) {
-  const modal = document.getElementById('legalModal');
-  if (event.target === modal) {
-    closeModal();
-  }
-};
