@@ -41,6 +41,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Legal Modal
+let lastActiveElement;
+
 const legalContent = {
   terms: {
     title: 'Terms & Conditions',
@@ -53,14 +55,22 @@ const legalContent = {
 };
 
 function openModal(type) {
+  lastActiveElement = document.activeElement;
   const modal = document.getElementById('legalModal');
   document.getElementById('modalTitle').innerText = legalContent[type].title;
   document.getElementById('modalBody').innerText = legalContent[type].body;
   modal.style.display = 'block';
+
+  // Shift focus to close button for accessibility
+  const closeBtn = modal.querySelector('.close');
+  if (closeBtn) closeBtn.focus();
 }
 
 function closeModal() {
   document.getElementById('legalModal').style.display = 'none';
+  if (lastActiveElement) {
+    lastActiveElement.focus();
+  }
 }
 
 window.onclick = function (event) {
@@ -69,3 +79,11 @@ window.onclick = function (event) {
     closeModal();
   }
 };
+
+// Close modal with Escape key
+window.addEventListener('keydown', (event) => {
+  const modal = document.getElementById('legalModal');
+  if (event.key === 'Escape' && modal.style.display === 'block') {
+    closeModal();
+  }
+});
