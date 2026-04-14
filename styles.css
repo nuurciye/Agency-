@@ -12,6 +12,11 @@
   box-sizing: border-box;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
 body {
   font-family: 'Inter', 'Roboto', sans-serif;
   background-color: var(--bg-dark);
@@ -298,9 +303,20 @@ footer .social a:hover {
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  /* Reset button styles */
+  background: none;
+  border: none;
+  padding: 0;
+  width: auto;
+  line-height: 1;
 }
 
-.close:hover { color: var(--accent-secondary); }
+.close:hover {
+  color: var(--accent-secondary);
+  opacity: 1;
+  transform: none;
+  box-shadow: none;
+}
 
 @media (max-width: 768px) {
   .hero {
