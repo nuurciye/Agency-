@@ -1,31 +1,31 @@
 // CTA Function
 function ctaClick() {
-  alert('Welcome to CreatorFlow AI! Redirecting to setup...');
+  alert("Welcome to CreatorFlow AI! Redirecting to setup...");
 }
 
 // Contact Form Logic
-document.addEventListener('DOMContentLoaded', () => {
-  const contactForm = document.querySelector('#contact-form form');
+document.addEventListener("DOMContentLoaded", () => {
+  const contactForm = document.querySelector("#contact-form form");
   if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
+    contactForm.addEventListener("submit", function (e) {
       e.preventDefault();
       const name = this.querySelector('input[type="text"]').value.trim();
       const email = this.querySelector('input[type="email"]').value.trim();
-      const message = this.querySelector('textarea').value.trim();
+      const message = this.querySelector("textarea").value.trim();
 
       if (!name || !email || !message) {
-        alert('Please fill out all fields before sending.');
+        alert("Please fill out all fields before sending.");
         return;
       }
 
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailPattern.test(email)) {
-        alert('Please enter a valid email address.');
+        alert("Please enter a valid email address.");
         return;
       }
 
-      const submitBtn = this.querySelector('button');
-      submitBtn.innerText = 'Sending...';
+      const submitBtn = this.querySelector("button");
+      submitBtn.innerText = "Sending...";
       submitBtn.disabled = true;
 
       setTimeout(() => {
@@ -43,28 +43,44 @@ document.addEventListener('DOMContentLoaded', () => {
 // Legal Modal
 const legalContent = {
   terms: {
-    title: 'Terms & Conditions',
-    body: 'By using CreatorFlow AI, you agree to our automated workflow processing... [Insert your terms here]'
+    title: "Terms & Conditions",
+    body: "By using CreatorFlow AI, you agree to our automated workflow processing... [Insert your terms here]",
   },
   privacy: {
-    title: 'Privacy Policy',
-    body: 'Your data is encrypted and used only to optimize your creative flow... [Insert your policy here]'
-  }
+    title: "Privacy Policy",
+    body: "Your data is encrypted and used only to optimize your creative flow... [Insert your policy here]",
+  },
 };
 
+let lastActiveElement;
+
 function openModal(type) {
-  const modal = document.getElementById('legalModal');
-  document.getElementById('modalTitle').innerText = legalContent[type].title;
-  document.getElementById('modalBody').innerText = legalContent[type].body;
-  modal.style.display = 'block';
+  lastActiveElement = document.activeElement;
+  const modal = document.getElementById("legalModal");
+  document.getElementById("modalTitle").innerText = legalContent[type].title;
+  document.getElementById("modalBody").innerText = legalContent[type].body;
+  modal.style.display = "block";
+
+  const closeBtn = modal.querySelector(".close-btn");
+  if (closeBtn) closeBtn.focus();
 }
 
 function closeModal() {
-  document.getElementById('legalModal').style.display = 'none';
+  document.getElementById("legalModal").style.display = "none";
+  if (lastActiveElement) {
+    lastActiveElement.focus();
+  }
 }
 
+window.addEventListener("keydown", (e) => {
+  const modal = document.getElementById("legalModal");
+  if (e.key === "Escape" && modal.style.display === "block") {
+    closeModal();
+  }
+});
+
 window.onclick = function (event) {
-  const modal = document.getElementById('legalModal');
+  const modal = document.getElementById("legalModal");
   if (event.target === modal) {
     closeModal();
   }
