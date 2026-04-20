@@ -93,12 +93,18 @@
     </section>
 
     <section id="contact">
-      <h3 style="text-align:center; margin: 3rem 0 1rem;">Contact Us</h3>
+      <h2 style="text-align:center; margin: 3rem 0 1rem;">Contact Us</h2>
       <div id="contact-form">
         <form>
-          <input type="text" placeholder="Your name" />
-          <input type="email" placeholder="Your email" />
-          <textarea rows="4" placeholder="Your message"></textarea>
+          <label for="name-input" class="contact-label">Name</label>
+          <input id="name-input" type="text" placeholder="Your name" required aria-required="true" />
+
+          <label for="email-input" class="contact-label">Email</label>
+          <input id="email-input" type="email" placeholder="Your email" required aria-required="true" />
+
+          <label for="message-input" class="contact-label">Message</label>
+          <textarea id="message-input" rows="4" placeholder="Your message" required aria-required="true"></textarea>
+
           <button type="submit">Send Message</button>
         </form>
       </div>
