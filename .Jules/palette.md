@@ -1,0 +1,3 @@
+## 2025-05-14 - [Accessible Modal Pattern]
+**Learning:** In vanilla JS projects, implementing the 'lastActiveElement' pattern for modals significantly improves keyboard navigation. Shifting focus to the close button upon opening provides an immediate "escape hatch" and confirmation of context change for screen reader users. Using a short setTimeout (10ms) is essential when changing 'display' properties to ensure the element is focusable in the DOM.
+**Action:** Always capture document.activeElement before opening a modal and restore it on close. Use :focus-visible for high-contrast rings that only appear for keyboard users.
