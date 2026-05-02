@@ -1,0 +1,3 @@
+## 2026-05-15 - Modal Focus Management and Keyboard Accessibility
+**Learning:** In vanilla JS projects with manual modal implementations, focus management (storing/restoring focus) and Escape key support are often overlooked, significantly impacting accessibility for keyboard and screen reader users. Semantic buttons for icon-only triggers with explicit CSS resets are essential to prevent global button styles (like `width: 100%`) from breaking the UI.
+**Action:** Always implement a robust focus management pattern: store `document.activeElement`, move focus to the first interactive element (usually the close button) upon opening, and restore focus upon closing. Use `:focus-visible` with high-contrast outlines for all interactive elements.
