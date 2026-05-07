@@ -12,6 +12,18 @@
   box-sizing: border-box;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
 body {
   font-family: 'Inter', 'Roboto', sans-serif;
   background-color: var(--bg-dark);
@@ -193,6 +205,11 @@ button {
 
 button:hover { opacity: 0.9; }
 
+*:focus-visible {
+  outline: 2px solid var(--accent-secondary) !important;
+  outline-offset: 4px;
+}
+
 input, textarea {
   width: 100%;
   padding: 12px;
@@ -292,15 +309,25 @@ footer .social a:hover {
   font-size: 0.9rem;
 }
 
-.close {
+.close-btn {
   position: absolute;
-  top: 15px; right: 20px;
+  top: 15px;
+  right: 20px;
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  width: auto;
+  line-height: 1;
+  transition: color 0.2s;
 }
 
-.close:hover { color: var(--accent-secondary); }
+.close-btn:hover {
+  color: var(--accent-secondary);
+  opacity: 1;
+}
 
 @media (max-width: 768px) {
   .hero {
