@@ -193,6 +193,15 @@ button {
 
 button:hover { opacity: 0.9; }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-secondary) !important;
+  outline-offset: 4px;
+}
+
+
 input, textarea {
   width: 100%;
   padding: 12px;
@@ -298,6 +307,11 @@ footer .social a:hover {
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  background: none;
+  border: none;
+  width: auto;
+  padding: 0;
+  line-height: 1;
 }
 
 .close:hover { color: var(--accent-secondary); }
