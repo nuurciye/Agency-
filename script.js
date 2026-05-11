@@ -69,3 +69,10 @@ window.onclick = function (event) {
     closeModal();
   }
 };
+
+window.addEventListener('keydown', function (event) {
+  const modal = document.getElementById('legalModal');
+  if (event.key === 'Escape' && modal.style.display === 'block') {
+    closeModal();
+  }
+});
