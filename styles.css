@@ -8,8 +8,25 @@
   --text-muted: #94a3b8;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 * {
   box-sizing: border-box;
+}
+
+/* Accessibility utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 body {
@@ -127,6 +144,10 @@ nav a:hover {
   box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
 }
 
+.cta-primary:active, .cta-secondary:active {
+  transform: translateY(0);
+}
+
 .hero-visual {
   position: relative;
   z-index: 2;
@@ -192,6 +213,19 @@ button {
 }
 
 button:hover { opacity: 0.9; }
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+nav a:focus-visible,
+footer .social a:focus-visible {
+  outline: 2px solid var(--accent-secondary) !important;
+  outline-offset: 4px;
+}
 
 input, textarea {
   width: 100%;
