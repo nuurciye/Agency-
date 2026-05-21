@@ -1,0 +1,3 @@
+## 2025-05-15 - Modal Focus Management & Accessibility Overrides
+**Learning:** For vanilla JS projects, robust modal accessibility requires explicit focus management: saving `document.activeElement`, shifting focus to a semantic close button (using a 10ms `setTimeout` to ensure DOM visibility), and restoring focus on close. Global `:focus-visible` overrides with `!important` ensure consistent keyboard visibility across unstyled or legacy components.
+**Action:** Use the `lastActiveElement` pattern and `setTimeout(..., 10)` for all future modal implementations to guarantee focus success in single-page vanilla applications.
