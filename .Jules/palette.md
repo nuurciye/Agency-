@@ -1,0 +1,3 @@
+## 2025-05-14 - Accessible Modal & Focus Management
+**Learning:** Modal accessibility in vanilla JS requires explicit focus management and keyboard listeners to meet basic UX expectations. Without these, keyboard users are left stranded on the trigger element or lose their place entirely upon closing. Focus indicators are often suppressed by default resets, making keyboard navigation "blind."
+**Action:** Always implement focus shifting to a logical first element (like a close button) on modal open and restore focus to the trigger element on close. Ensure a global `:focus-visible` style is present to provide high-contrast visual feedback for keyboard users.
