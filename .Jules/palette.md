@@ -1,0 +1,3 @@
+## 2025-05-14 - [Semantic Buttons & Focus Visibility]
+**Learning:** Using `<span>` for interactive elements like modal close buttons breaks keyboard navigation and screen reader support. Additionally, `outline: none` on interactive elements is a common accessibility pitfall that makes keyboard navigation impossible for many users.
+**Action:** Always convert non-semantic interactive elements (like spans/divs with onclick) to semantic `<button>` elements with appropriate ARIA labels and CSS resets. Replace `outline: none` with high-contrast `:focus-visible` styles to ensure accessibility while maintaining visual polish for mouse users.
