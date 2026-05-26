@@ -298,9 +298,20 @@ footer .social a:hover {
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  background: none; border: none; padding: 0; line-height: 1;
 }
 
 .close:hover { color: var(--accent-secondary); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-secondary) !important;
+  outline-offset: 4px;
+}
 
 @media (max-width: 768px) {
   .hero {
