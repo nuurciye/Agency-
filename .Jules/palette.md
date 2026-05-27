@@ -1,0 +1,3 @@
+## 2026-05-27 - Semantic Modal Buttons & Form Accessibility
+**Learning:** Using non-semantic elements (like `<span>`) for interactive controls (like modal close buttons) creates significant accessibility barriers as they aren't keyboard-focusable by default and lack necessary roles/labels for screen readers. Additionally, relying solely on placeholders for form labels is a common UX anti-pattern that can be solved with visually-hidden semantic labels.
+**Action:** Always prefer semantic `<button>` elements for triggers, ensure they have descriptive `aria-label`s, and provide hidden semantic labels (`.sr-only`) for all form inputs to ensure accessibility without compromising visual design.
