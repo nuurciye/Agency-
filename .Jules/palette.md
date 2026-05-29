@@ -1,0 +1,3 @@
+## 2026-05-15 - Accessibility and Focus States Improvement
+**Learning:** In vanilla JS projects with custom modals and forms, interactive elements often lack semantic meaning (e.g., using <span> for close buttons) and focus visibility. Implementing a global high-contrast :focus-visible ring and using .sr-only labels for form fields allows for a significantly more accessible experience without altering the visual design.
+**Action:** Always check for non-semantic interactive elements and ensure focus indicators are visible by default using :focus-visible to avoid cluttering the UI for mouse users while supporting keyboard users.
