@@ -1,0 +1,3 @@
+## 2025-05-14 - Modal and Form Accessibility
+**Learning:** Custom modals in vanilla JavaScript projects often lack fundamental accessibility features like focus management (shifting focus to the modal and restoring it on close) and keyboard support (Escape key). Additionally, icon-only buttons and form inputs without explicit labels create barriers for screen reader users.
+**Action:** Always implement focus restoration and Escape key support for custom modals. Use ARIA roles (dialog, aria-modal) and high-contrast focus indicators to ensure the interface is navigable and understandable for all users. Pair visually hidden labels with placeholders for better accessibility without compromising design.

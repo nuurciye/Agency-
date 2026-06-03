@@ -52,16 +52,41 @@ const legalContent = {
   }
 };
 
+let lastActiveElement;
+
 function openModal(type) {
   const modal = document.getElementById('legalModal');
+  lastActiveElement = document.activeElement;
   document.getElementById('modalTitle').innerText = legalContent[type].title;
   document.getElementById('modalBody').innerText = legalContent[type].body;
   modal.style.display = 'block';
+
+  // Ensure modal is focusable and shift focus to the close button
+  setTimeout(() => {
+    const closeBtn = document.getElementById('closeModal');
+    if (closeBtn) closeBtn.focus();
+  }, 10);
 }
 
 function closeModal() {
-  document.getElementById('legalModal').style.display = 'none';
+  const modal = document.getElementById('legalModal');
+  if (modal) {
+    modal.style.display = 'none';
+    if (lastActiveElement) {
+      lastActiveElement.focus();
+    }
+  }
 }
+
+// Close modal on escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const modal = document.getElementById('legalModal');
+    if (modal && modal.style.display === 'block') {
+      closeModal();
+    }
+  }
+});
 
 window.onclick = function (event) {
   const modal = document.getElementById('legalModal');
