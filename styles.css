@@ -1,4 +1,9 @@
-/* Your full CSS from previous response here - including hero styles */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 :root {
   --bg-dark: #0f172a;
   --card-bg: #1e293b;
@@ -10,6 +15,18 @@
 
 * {
   box-sizing: border-box;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 body {
@@ -193,6 +210,11 @@ button {
 
 button:hover { opacity: 0.9; }
 
+:focus-visible {
+  outline: 2px solid var(--accent-secondary) !important;
+  outline-offset: 4px;
+}
+
 input, textarea {
   width: 100%;
   padding: 12px;
@@ -294,13 +316,21 @@ footer .social a:hover {
 
 .close {
   position: absolute;
-  top: 15px; right: 20px;
+  top: 15px;
+  right: 20px;
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  background: none;
+  border: none;
+  width: auto;
+  padding: 0;
+  line-height: 1;
 }
 
-.close:hover { color: var(--accent-secondary); }
+.close:hover {
+  color: var(--accent-secondary);
+}
 
 @media (max-width: 768px) {
   .hero {
