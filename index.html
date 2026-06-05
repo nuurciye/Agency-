@@ -96,9 +96,12 @@
       <h3 style="text-align:center; margin: 3rem 0 1rem;">Contact Us</h3>
       <div id="contact-form">
         <form>
-          <input type="text" placeholder="Your name" />
-          <input type="email" placeholder="Your email" />
-          <textarea rows="4" placeholder="Your message"></textarea>
+          <label for="name" class="sr-only">Your name</label>
+          <input id="name" type="text" placeholder="Your name" required />
+          <label for="email" class="sr-only">Your email</label>
+          <input id="email" type="email" placeholder="Your email" required />
+          <label for="message" class="sr-only">Your message</label>
+          <textarea id="message" rows="4" placeholder="Your message" required></textarea>
           <button type="submit">Send Message</button>
         </form>
       </div>
@@ -113,9 +116,9 @@
     </div>
   </footer>
 
-  <div id="legalModal" class="modal">
+  <div id="legalModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-content">
-      <span class="close" onclick="closeModal()">&times;</span>
+      <button id="closeModal" class="close" onclick="closeModal()" aria-label="Close modal">&times;</button>
       <h2 id="modalTitle">Legal Information</h2>
       <div id="modalBody" class="modal-scroll-area"></div>
     </div>
