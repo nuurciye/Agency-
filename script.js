@@ -1,3 +1,5 @@
+let lastActiveElement;
+
 // CTA Function
 function ctaClick() {
   alert('Welcome to CreatorFlow AI! Redirecting to setup...');
@@ -38,6 +40,21 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 1500);
     });
   }
+
+  const closeBtn = document.getElementById('closeModal');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeModal);
+  }
+});
+
+// Escape key listener
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const modal = document.getElementById('legalModal');
+    if (modal && modal.style.display === 'block') {
+      closeModal();
+    }
+  }
 });
 
 // Legal Modal
@@ -53,14 +70,23 @@ const legalContent = {
 };
 
 function openModal(type) {
+  lastActiveElement = document.activeElement;
   const modal = document.getElementById('legalModal');
   document.getElementById('modalTitle').innerText = legalContent[type].title;
   document.getElementById('modalBody').innerText = legalContent[type].body;
   modal.style.display = 'block';
+
+  setTimeout(() => {
+    const closeBtn = document.getElementById('closeModal');
+    if (closeBtn) closeBtn.focus();
+  }, 10);
 }
 
 function closeModal() {
   document.getElementById('legalModal').style.display = 'none';
+  if (lastActiveElement) {
+    lastActiveElement.focus();
+  }
 }
 
 window.onclick = function (event) {
