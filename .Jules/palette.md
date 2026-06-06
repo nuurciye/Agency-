@@ -1,0 +1,3 @@
+## 2026-06-06 - Modal Accessibility & Focus Management
+**Learning:** In vanilla JavaScript projects without component libraries, accessibility for modals must be manually wired. This includes ARIA roles (dialog), aria-modal="true", shifting focus to the first interactive element on open, and most importantly, restoring focus to the trigger element on close to maintain the user's context.
+**Action:** Always capture `document.activeElement` before opening a modal and call `.focus()` on it during the closing sequence. Use a small `setTimeout` when shifting focus INTO the modal to ensure the browser has rendered the element as visible/focusable.
