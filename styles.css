@@ -294,13 +294,27 @@ footer .social a:hover {
 
 .close {
   position: absolute;
-  top: 15px; right: 20px;
+  top: 15px;
+  right: 20px;
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  width: auto;
+  line-height: 1;
 }
 
-.close:hover { color: var(--accent-secondary); }
+.close:hover {
+  color: var(--accent-secondary);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
 
 @media (max-width: 768px) {
   .hero {
