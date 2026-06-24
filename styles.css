@@ -40,6 +40,18 @@ header h1 {
   background-clip: text;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
 nav {
   display: flex;
   justify-content: center;
@@ -127,6 +139,10 @@ nav a:hover {
   box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
 }
 
+.cta-primary:active, .cta-secondary:active {
+  transform: translateY(0);
+}
+
 .hero-visual {
   position: relative;
   z-index: 2;
@@ -192,6 +208,14 @@ button {
 }
 
 button:hover { opacity: 0.9; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
 
 input, textarea {
   width: 100%;
@@ -298,6 +322,11 @@ footer .social a:hover {
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 1;
+  width: auto;
 }
 
 .close:hover { color: var(--accent-secondary); }
