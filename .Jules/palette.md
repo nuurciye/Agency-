@@ -1,0 +1,3 @@
+## 2025-06-26 - Modal Focus Management and :focus-visible Nuances
+**Learning:** In vanilla JS projects, programmatically focusing an element immediately after changing its parent's display (e.g., from `none` to `block`) often fails because the element isn't yet 'perceivable' in the DOM. A small `setTimeout` (10-50ms) is necessary to ensure the browser has processed the layout change. Additionally, `:focus-visible` styles might not always trigger via script `.focus()` calls in automated environments like Playwright, making manual visual confirmation via tab simulation or screenshot analysis crucial.
+**Action:** Use `setTimeout` for focus shifts during modal transitions and explicitly verify focus ring visibility in screenshots during frontend verification.

@@ -12,6 +12,8 @@
   box-sizing: border-box;
 }
 
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
 body {
   font-family: 'Inter', 'Roboto', sans-serif;
   background-color: var(--bg-dark);
@@ -193,6 +195,8 @@ button {
 
 button:hover { opacity: 0.9; }
 
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent-secondary); outline-offset: 2px; }
+
 input, textarea {
   width: 100%;
   padding: 12px;
@@ -298,6 +302,11 @@ footer .social a:hover {
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  background: none;
+  border: none;
+  width: auto;
+  padding: 0;
+  line-height: 1;
 }
 
 .close:hover { color: var(--accent-secondary); }
