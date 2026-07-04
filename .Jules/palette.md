@@ -1,0 +1,3 @@
+## 2025-05-14 - Focus Visibility and Form Accessibility in Dark Themes
+**Learning:** Default browser focus rings are often invisible on dark backgrounds, effectively breaking keyboard navigation. Furthermore, relying exclusively on placeholders for form labels is an accessibility anti-pattern; labels must be semantically present for screen readers and persistence.
+**Action:** Always implement high-contrast `:focus-visible` styles using theme-consistent accent colors and ensure every form input has a corresponding `<label>`, using a `.sr-only` utility if the design requires them to be visually hidden.
