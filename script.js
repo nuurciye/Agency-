@@ -9,17 +9,24 @@ document.addEventListener('DOMContentLoaded', () => {
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      const name = this.querySelector('input[type="text"]').value.trim();
-      const email = this.querySelector('input[type="email"]').value.trim();
-      const message = this.querySelector('textarea').value.trim();
+      const nameField = document.getElementById('contact-name');
+      const emailField = document.getElementById('contact-email');
+      const messageField = document.getElementById('contact-message');
+      const statusField = document.getElementById('form-status');
+
+      const name = nameField.value.trim();
+      const email = emailField.value.trim();
+      const message = messageField.value.trim();
 
       if (!name || !email || !message) {
+        statusField.innerText = 'Please fill out all fields before sending.';
         alert('Please fill out all fields before sending.');
         return;
       }
 
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailPattern.test(email)) {
+        statusField.innerText = 'Please enter a valid email address.';
         alert('Please enter a valid email address.');
         return;
       }
@@ -27,10 +34,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const submitBtn = this.querySelector('button');
       submitBtn.innerText = 'Sending...';
       submitBtn.disabled = true;
+      statusField.innerText = 'Sending your message...';
 
       setTimeout(() => {
+        statusField.innerText = 'Message sent successfully!';
         contactForm.innerHTML = `
-          <div style="text-align: center; padding: 20px;">
+          <div style="text-align: center; padding: 20px;" role="status">
             <h3 style="color: #f59e0b;">Message Received!</h3>
             <p>Thanks for reaching out, ${name}. Our team will contact you at ${email} shortly.</p>
           </div>
