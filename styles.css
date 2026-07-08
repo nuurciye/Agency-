@@ -298,6 +298,10 @@ footer .social a:hover {
   color: var(--text-muted);
   font-size: 28px;
   cursor: pointer;
+  background: none;
+  border: none;
+  width: auto;
+  padding: 0;
 }
 
 .close:hover { color: var(--accent-secondary); }
